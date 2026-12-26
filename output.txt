@@ -1,0 +1,13 @@
+radial primitive enclosures, decimal display
+-2.3337205784848423 -2.314385961409784
+0.7998398488495313 0.8191744659245896
+-0.04076850019700146 -0.021433883121943074
+positive mass upper bound 4.193663544606434
+flux primitive -0.06289686389401825
+subsequence ratio 1.0015234409887233 strictly above 5007617/5000000
+dual bound in (1.2648535, 1.2648536)
+19 invalid or insufficient records rejected
+ordinary-power expansion confirms all three primitive brackets and the flux tail
+eight forward kernel checks within 1e-50
+dual from direct quadrature 1.264853531894323094954
+unclipped Abel identity at five energies within 1e-80

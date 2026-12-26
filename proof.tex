@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Escape tails at fixed Plummer moments},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}STELLAR DYNAMICS \quad / \quad PLUMMER SPHERES}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\be}{\mathrm B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ddm}{\mathrm d\mu}
+\newcommand{\rising}[2]{(#1)_{#2}}
+\newcommand{\eeps}{\varepsilon}
+{\Huge\bfseries\color{ink}Escape tails at fixed Plummer moments\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Can a crossing rate repeatedly exceed its mean bound?}
+Consider a stationary spherical population with the Plummer density and the full second-moment tensor of the isotropic model at every radius. Measure the flux across the unit sphere, counting both directions, in a narrow energy window immediately below escape. How large can its leading coefficient be along a sequence of shrinking windows in a \emph{single} equilibrium?
+
+We normalize the flux by a constant times the window width to the power $7/2$, obtaining $W_f(\delta)$. The question is to determine the sharp value
+\[
+ C_*=\sup_{f\in\F}\limsup_{\delta\downarrow0} W_f(\delta).
+\]
+Our proposed bounds and comparison result are
+\[
+ \boxed{1.0015234<C_*\le1.2648536},\qquad
+ \sup_{f\in\F}\limsup_{L\to\infty}\frac1L
+ \int_{\delta_0\exp(-L)}^{\delta_0}W_f(s)\frac{\dd s}{s}=1.
+\]
+Here $0<\delta_0<1/\sqrt2$. Restricting to models with an ordinary limit of $W_f$ also gives supremum one. Thus extrapolation from models with a definite power-law coefficient can miss the largest subsequential tails.
+\begin{center}
+\includegraphics[width=.99\linewidth]{tail.png}
+\end{center}
+The interval in this figure is an interval of scales in the construction of Section 8. The dot marks a certified trial ratio. The right panel enlarges the overshoot.
+
+\page{1 \quad Phase-space and flux conventions}
+Use Plummer units with scale radius and $G M_{\rm grav}$ equal to one. Suppress the common density factor $3M_{\rm grav}/(4\pi)$. Write
+\[
+ x=\psi(r)=(1+r^2)^{-1/2},\qquad
+ E=x-\tfrac12|v|^2,\qquad h=\tfrac12 r^2(v_\theta^2+v_\phi^2).
+\]
+Bound stars have positive binding energy $E$. Membership in $\F$ requires a continuous nonnegative function $f(E,h)$ on $E\le1,h\ge0$, zero for $E\le0$. The phase-space density in our units is $F=f/(24\pi\sqrt2)$. Values outside accessible orbits have no effect. This is a collisionless equilibrium since both arguments are conserved. For every $r>0$ require
+\[
+ \int F\,\dd^3v=x^5,\qquad
+ \int v_i v_j F\,\dd^3v=\delta_{ij}x^6/6
+\]
+in a local orthonormal basis. Continuity gives the central values as well. Streaming vanishes by symmetry. These are constraints on moments only.
+
+Let $\mu$ have density $f$ with respect to $\dd E\,\dd h$ on the triangle $E,h\ge0$, $E+h\le1/\sqrt2$. This triangle describes the orbits visiting $r=1$. Set
+\[
+ M_f(\delta)=\mu\{E\le\delta\},\quad
+ A=\frac{256}{35\pi},\qquad W_f(\delta)=\frac{M_f(\delta)}{A\delta^{7/2}}.
+\]
+At $r=1$ the physical crossing flux per unit area, summed over both directions in the stated density units, is
+\[
+ \int_{0<E\le\delta}|v_r|F\,\dd^3v=M_f(\delta)/(6\sqrt2).
+\]
+The window is $0<v_{\rm esc}^2-|v|^2\le2\delta$. This is a speed-selected flux, with no cancellation of the inward and outward rates.
+
+\subt{Two constraints at a distant sphere}
+With $Y=x-E-h/r^2$, integration over both signs of $v_r$ uses $\dd^3v=2\pi\sqrt2\,\dd E\,\dd h/(r^2\sqrt Y)$ for $Y>0$. Integrating over \emph{all} accessible orbits gives
+\[
+ \int_{Y>0} \frac{f}{\sqrt Y}\,\dd E\,\dd h=12(1-x^2)x^3,\qquad
+ \int_{Y>0} f\sqrt Y\,\dd E\,\dd h=(1-x^2)x^4.
+\]
+Restricting either integral to the triangle gives an upper bound by the right side. The loss from this restriction is one source of uncertainty in $C_*$.
+
+\page{2 \quad Why the logarithmic mean is bounded}
+Take $x=2\delta$ in the radial pressure constraint. On the crossing triangle with $E\le\delta$ we have $Y\ge\delta/2$ for sufficiently small $\delta$, since $h\le1/\sqrt2$ and $r^{-2}=x^2/(1-x^2)$. Therefore $M_f(\delta)=O(\delta^{7/2})$ uniformly. Define the Abel integral
+\[
+ P(x)=\int_{E\le x}\sqrt{x-E}\,\ddm .
+\]
+Since $|\sqrt{a_+}-\sqrt{b_+}|\le\sqrt{|a-b|}$, the shift by $h/r^2$ costs at most $O(x)M_f(x)$. Thus
+\[
+ P(x)\le x^4+O(x^{9/2}).
+\]
+
+\subt{Logarithmic integration}
+Fix small $v>0$ and let $u\downarrow0$. The preceding bound gives
+\[
+ \int_u^v P(x)\frac{\dd x}{x^5}\le\log(v/u)+O(1).
+\]
+Retain only energies $u<E\le v$. Extending the inner integration from $v$ to infinity costs at most $M_f(v)\int_v^\infty x^{-9/2}\dd x=O(1)$. The extended kernel is
+\[
+ \int_E^\infty (x-E)^{1/2}x^{-5}\dd x
+ =\be(3/2,7/2) E^{-7/2}=\frac{5\pi}{128}E^{-7/2}.
+\]
+By integration by parts the integral of $E^{-7/2}$ against $\mu$ on $(u,v]$ equals
+\[
+ \frac72\int_u^v M_f(s)s^{-7/2}\frac{\dd s}{s}+O(1).
+\]
+The endpoint terms are bounded by the uniform tail estimate. The constants multiply to $(5\pi/128)(7/2)A=1$. This proves the claimed upper bound for the logarithmic mean, since changing the fixed upper endpoint adds a bounded amount for each $f$.
+
+This bound also applies to an ordinary limit whenever it exists. Section 5 gives models with ordinary limits arbitrarily close to one. The log estimate does not prohibit a localized enhancement of the flux near a sequence of window edges.
+
+\page{3 \quad A dual bound on any sequence of windows}
+On $E\le\delta$ push $\delta^{-7/2}\mu$ forward by $e=E/\delta$, retaining $h$. These measures live on a compact rectangle and have bounded masses by Section 2. Take a weak limit along a subsequence realizing a limsup, and denote its $e$ marginal by $\nu$. Its total mass is $A\limsup W_f$.
+
+At $x=t\delta$ the rescaled argument of the square roots is $t-e-h t^2\delta/(1-t^2\delta^2)$. For each $t>0$ Section 1 implies
+\[
+ \int_{e<t}\sqrt{t-e}\,\dd\nu(e)\le t^4,\qquad
+ \int_{e<t}\frac{\dd\nu(e)}{\sqrt{t-e}}\le12t^3 .
+\]
+For the singular kernel use continuous cutoffs from below supported away from $e=t$ on the $e<t$ side, followed by monotone convergence. The second bound as $t\downarrow e$ from above excludes every atom, including at one.
+
+\subt{A positive combination of constraints}
+Put $s=4/25$, $w=12/25$, $T=1+s^2$ and
+\[
+ b=\frac1{s+w\arctan(w/s)},\quad
+ H(t)=\frac1\pi\left(\frac{1-bs}{\sqrt{1-t}}
+             -b\arctan\frac{\sqrt{1-t}}s\right)\quad(0<t<1).
+\]
+For $0\le e<1$,
+\[
+ b\sqrt{T-e}+\int_e^1\frac{H(t)}{\sqrt{t-e}}\,\dd t=1.
+\]
+Indeed the first part of $H$ integrates to $1-bs$. For the other part use
+$\arctan(\sqrt{1-t}/s)=\frac12\int_t^1 (v-t)^{-1/2}(T-v)^{-1/2}\dd v$,
+then interchange integrals and use the beta integral $\be(1/2,1/2)=\pi$.
+
+Replacing $H$ by $H_+$ can only increase the left side. It is positive precisely for $\sqrt{1-t}<w$ because $y\arctan(y/s)$ is strictly increasing for $y>0$. Therefore
+\[
+ C_*\le\frac1A\left[bT^4+\frac{24}{\pi}\int_0^w(1-y^2)^3
+ \left(1-b(s+y\arctan(y/s))\right)\dd y\right]<1.2648536 .
+\]
+The numerical enclosure is described in Section 10. The proof even permits changing the equilibrium with each window.
+
+\page{4 \quad Building equilibria from radial stresses}
+Temporarily treat potential $x$ and squared radius $R=r^2$ as independent. For a component with phase density $f/(24\pi\sqrt2)$ define its augmented radial pressure by
+\[
+ p(x,R)=\frac1R\int_{E,h\ge0} f(E,h)(x-E-h/R)_+^{1/2}\,\dd E\,\dd h .
+\]
+On the physical curve $1+R=x^{-2}$, $p$ equals six times radial pressure. Its derivative $\partial_x p$ gives six times density. Also $\partial_R(Rp)$ is six times pressure in either tangential direction, by differentiation and azimuthal symmetry. The kernels have locally integrable inverse square-root derivatives. For our continuous components these formulas follow by integrating the derivatives on compact parameter intervals and using continuity of the integrals.
+
+\subt{Two elementary inversions}
+Use $Q=E-h$ and a radial component $f_R(E,h)=g_R(Q)$ with $g_R=0$ on nonpositive arguments. For tangential components use $h^i g_i(E)$, $i=0,1,\dots$. Their respective pressures are
+\begin{align*}
+ p_R(x,R)&=(1+R)^{-1}\frac23\int_0^x(x-u)^{3/2}g_R(u)\dd u,\\
+ p_i(x,R)&=R^i\be(i+1,3/2)\int_0^x(x-u)^{i+3/2}g_i(u)\dd u .
+\end{align*}
+The first identity integrates in $h$ at fixed $Q$, the second at fixed $E$.
+
+For either integral let $\alpha$ be the exponent of $(x-u)$ plus one. Given $a>\alpha$, set $c=a-\alpha$ and
+\[
+ g(u)=\frac{u^{c-1}G(u)}{C\,\be(c,\alpha)}\quad (u>0),
+\]
+where $C$ is the preceding prefactor $2/3$ or $\be(i+1,3/2)$. The resulting pressure, apart from its radial factor $(1+R)^{-1}$ or $R^i$, is $x^{a-1}(\mathcal A_{a,\alpha}G)(x)$ where
+\[
+ (\mathcal A_{a,\alpha}G)(x)=\frac1{\be(c,\alpha)}
+ \int_0^1 t^{c-1}(1-t)^{\alpha-1}G(xt)\,\dd t .
+\]
+A constant multiplier is unchanged. We next use multipliers that exchange pressure between different angular components.
+
+\page{5 \quad Keeping every second moment fixed}
+Use an angular index $l=-1$ for the radial component and $l=0,1,\dots$ for a family formed by expanding $(1+R)^l=\sum_i\binom li R^i$. Prescribe
+\[
+ p_l(x,R)=(1+R)^l x^{2l+6} V_l(x).
+\]
+For $l=-1$ use Section 4 with $a=5,\alpha=5/2$. For each $l\ge0$ and $0\le i\le l$ use $a=2l+7,\alpha=i+5/2$ and include the binomial factor. Every inversion at a given $l$ must produce the same multiplier $V_l$ after applying $\mathcal A$.
+
+On the physical curve each pressure is $x^6 V_l(x)$. The two identities
+\[
+ \sum_l V_l(x)=1,\qquad \sum_l l V_l(x)=0
+\]
+give the required radial and tangential pressures, since $\partial_R(Rp_l)=p_l(1+lR/(1+R))$. They also give density $x^5$ by differentiating at fixed $R$ before restriction. Our multipliers are differentiable on $x>0$.
+
+\subt{The ordinary-limit benchmark}
+Fix a positive integer $M$. Take $V_{-1}=M/(M+1)$ and $V_M=1/(M+1)$ constant, all others zero. These multipliers are also used in the corresponding $g$ formulas, so all components are nonnegative. This combines two members of the augmented Plummer family of Dejonghe [1], with the normalization here set by radial pressure.
+
+For the radial component with multiplier one,
+$g_R(u)=64u^{3/2}/\pi$ on $u>0$. When $2\delta<1/\sqrt2$ the crossing triangle includes the entire support $0\le h\le E\le\delta$ of this part. Its mass is
+\[
+ \int_0^\delta(\delta-u)\frac{64}{\pi}u^{3/2}\dd u=A\delta^{7/2}.
+\]
+For $l\ge0$ with bounded inverse multipliers, $g_i(E)=O(E^{2l+7/2-i})$. Integrating with $h\le1/\sqrt2$ gives $O(\delta^{l+9/2})$ or smaller. Hence the two-component example has $W_f\to M/(M+1)$. This proves sharpness for the log mean and the supremum restricted to ordinary limits.
+
+\page{6 \quad A scale-dependent exchange}
+Choose integers $1\le k<M$ and $j\ge1$. Put $\beta=k+9/2$. We use one positive bump on logarithmic scale and a measurable union $D$ of scale intervals:
+\[
+ \phi(y)=\frac{y^j}{\be(j,\beta)(1+y)^{j+\beta}},\qquad
+ V(x)=\int_D\phi(x/s)\frac{\dd s}{s}.
+\]
+Since the full integral over $s>0$ is one, $0\le V\le1$. Its derivatives with respect to $\log x$ can be passed through the integral since each derivative of $\phi$ on that scale is integrable and locally uniformly dominated after translation. Set
+\[
+ V_k=\frac{V}{k+1},\qquad V_M=\frac{1-V}{M+1},\qquad
+ V_{-1}=\frac M{M+1}-\frac{M-k}{(M+1)(k+1)}V.
+\]
+These satisfy both constraints in Section 5. We must still prove positivity of the underlying distribution, which does not follow just from positivity of the pressures.
+
+\subt{Inverting one bump}
+For parameters of Section 4 and $z=y/(1+y)$ define
+\[
+ G_{a,\alpha}(y)=
+ \frac{(a)_j}{(c)_j\be(j,\beta)}
+ z^j(1-z)^a\,{}_2F_1(c-\beta,a+j;c+j;z),
+ \qquad c=a-\alpha .
+\]
+Here $(a)_j=a(a+1)\cdots(a+j-1)$. We claim $\mathcal A_{a,\alpha} G_{a,\alpha}=\phi$. Indeed the expression can equivalently be written as the same prefactor times
+\[
+ y^j\,{}_2F_1(j+\beta,a+j;c+j;-y)
+\]
+by the Pfaff transformation. For $0<y<1$, the beta average multiplies the power $y^{j+n}$ by $(c)_{j+n}/(a)_{j+n}$, giving exactly the binomial expansion of $\phi$. Analytic continuation on the positive axis proves the assertion there. Equivalently, the $z$ series converges locally uniformly there and under bounded dilations $y\mapsto ty$, $0\le t\le1$.
+
+For $l=k,M$, each $c=2l+9/2-i$ is at least $\beta$. The $z$ series has nonnegative coefficients. Integrating the averaging identity with measure $\dd y/y$ and using Tonelli shows $\int_0^\infty G_{a,\alpha}(y)\dd y/y=1$. Thus the corresponding inverse of $V$ lies in $[0,1]$, for every $i$. This handles both $V_k$ and $V_M$.
+
+\page{7 \quad Radial positivity and the crossing response}
+The radial inverse uses $a=5,\alpha=5/2$. To obtain $W_f$ we also need the inverse with $a=5,\alpha=1/2$. For both orders put
+\[
+ c=5-\alpha,\qquad N=\beta-c,\qquad
+ B_i=\frac{(5)_j}{(c)_j\be(j,\beta)}
+ \binom Ni\frac{(-\alpha)_i}{(c+j)_i}\quad(0\le i\le N).
+\]
+Now $N$ is a nonnegative integer. Applying the terminating binomial transformation to the hypergeometric polynomial yields the signed density
+\[
+ G_{5,\alpha}(y)\frac{\dd y}y=\sum_{i=0}^N
+ B_i z^{j+i-1}(1-z)^{4+N-i}\dd z .
+\]
+Indeed ${}_2F_1(-N,5+j;c+j;z)$ equals
+$\sum_i\binom Ni(-\alpha)_i z^i(1-z)^{N-i}/(c+j)_i$ by the same Pfaff identity. The density has finite absolute integral and total mass one by averaging.
+
+Write $U_\alpha(x)=\int_D G_{5,\alpha}(x/s)\dd s/s$, and
+\[
+ a_0=\frac M{M+1},\qquad a_1=\frac{M-k}{(M+1)(k+1)}.
+\]
+Then the inverse multiplier for $V_{-1}$ is $a_0-a_1 U_{5/2}$. It is nonnegative whenever the integral of the positive part of the preceding signed density at $\alpha=5/2$ is at most $a_0/a_1$. Section 9 verifies this for the stated trial. All inverse multipliers are bounded and continuous on the positive axis by integrability and continuity of translation in $L^1$ on log scale. The powers in Section 4 extend the resulting functions by zero continuously at the energy cutoff. Thus these are ordinary continuous distributions, with no singular orbit measures.
+
+\subt{From pressure to flux}
+In the radial flux integral in Section 5 the normalized multiplier is averaged over $u/\delta$ with beta parameters $(5/2,2)$. This takes $G_{5,5/2}$ to $G_{5,1/2}$, since the extra average multiplies power $y^n$ by $(5/2)_n/(9/2)_n$. Apply this to the series at zero as in Section 6, extend analytically and integrate over scales by absolute integrability. Including the negligible tangential terms gives
+\[
+ W_f(\delta)=a_0-a_1 U_{1/2}(\delta)+o(1).
+\]
+\page{8 \quad Repeated overshoots in one equilibrium}
+Use the fixed scale set
+\[
+ D=\bigcup_{n=1}^\infty
+ \left[\exp(-(2n+1)^2),\,\exp(-(2n)^2)\right].
+\]
+Both the occupied log lengths and the intervening gaps grow without bound. For fixed $u>0$ take $\delta_n=u\exp(-(2n)^2)$. Under $y=\delta_n/s$ the indicator of $s\in D$ tends pointwise to the indicator of $y\ge u$, up to the endpoint. The present interval fills every fixed $y>u$ eventually, and the previous gap contains every fixed $0<y<u$ eventually. By dominated convergence,
+\[
+ \lim_{n\to\infty} W_f(\delta_n)=a_0-a_1 H_{1/2}\left(\frac u{1+u}\right),\qquad
+ H_\alpha(z)=\int_{z/(1-z)}^\infty G_{5,\alpha}(y)\frac{\dd y}y.
+\]
+This gives the full limiting edge profile on page one. It does not require taking a different equilibrium as the escape window shrinks.
+
+\subt{A rational trial}
+Take
+\[
+ k=40,\qquad j=300,\qquad M=100000,\qquad u=112/13.
+\]
+The script \texttt{lower.py} evaluates rational bounds using Section 9. The sign change in the integrated response gives
+\[
+ -0.06290<H_{1/2}(112/125)<-0.06289,
+\]
+and direct evaluation of the rational combination gives
+\[
+ 1.0015234<a_0-a_1 H_{1/2}(112/125)<1.0015235.
+\]
+This exceeds the sharp upper bound on ordinary limits. The overshoot comes from the difference between pressure and crossing kernels. A positive additional tangential pressure displaces some radial pressure, but the corresponding correction to the integrated population of low-binding-energy radial orbits can have the opposite sign.
+
+\subt{Role of the large index}
+The parameter $M$ makes the ordinary-limit comparison model approach one. The summation over $i=0,\ldots,M$ never has to be carried out numerically. Positivity for each of those terms follows uniformly from $c\ge\beta$ in Section 6. The radial certificate has degree determined by $k,j$ alone. These trial values are intended to prove a strict separation. No claim of optimality or of typical halo structure is attached to them.
+
+\page{9 \quad Exact certificate for the trial}
+Put $n=j+4+N$ and let $m_i=B_i/[n\binom{n-1}{j+i-1}]$ be the signed integral of term $i$ in Section 7. Then
+\[
+ H_\alpha(z)=\sum_{i=0}^N m_i
+ \sum_{l=0}^{j+i-1}\binom nl z^l(1-z)^{n-l}.
+\]
+This identity follows by differentiating the inner binomial tail and using the endpoint at one. The derivative of each normalized tail has absolute value at most $n$, since it is $n$ times a single binomial probability with $n-1$ trials. Thus $|H_\alpha'|\le n\sum_i|m_i|$. All coefficients and all evaluations at rational arguments are rational.
+
+\subt{Bounding the positive mass at order $5/2$}
+For $0<z<1$ the sign of the density equals the sign of $\sum_i B_i(z/(1-z))^i$. In ascending order the signs are $+,-,+$ followed only by minuses. Descartes' rule permits at most three positive roots counted with multiplicity. The table gives three sign-changing brackets with endpoints in units of $10^{-8}$, and outward-rounded enclosures of the primitive at the respective roots $z_i$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$i$ & Left & Right & Lower $H_{5/2}(z_i)$ & Upper $H_{5/2}(z_i)$\\\midrule
+1&85391947&85391948&$-2.334$&$-2.314$\\
+2&88750709&88750710&$0.799$&$0.820$\\
+3&91847354&91847355&$-0.041$&$-0.021$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Endpoint signs are checked by clearing powers of the positive denominator. Each enclosure uses the primitive at the left endpoint and the preceding derivative bound over the full bracket. The three roots are simple and the only ones in $(0,1)$. The positive mass is consequently
+\[
+ 1-H_{5/2}(z_1)+H_{5/2}(z_2)-H_{5/2}(z_3)<4.2<a_0/a_1 .
+\]
+This proves radial positivity for every choice of scale subset, including the infinite union used in Section 8. The lower bound on $C_*$ follows. Files \texttt{witness.json}, \texttt{lower.py} and \texttt{controls.py} give the data format, exact checks and negative controls.
+
+\page{10 \quad Independent checks and limitations}
+\subt{Upper enclosure}
+For $s=4/25$, $w=12/25$ and $\theta=\arctan(3)$, write
+\[
+ J_l=\int_0^w\frac{y^{2l}}{s^2+y^2}\dd y,\qquad
+ J_0=\theta/s,\qquad J_{l+1}=\frac{w^{2l+1}}{2l+1}-s^2J_l .
+\]
+Integration by parts gives
+\[
+ \int_0^w y^{2l+1}\arctan(y/s)\dd y
+ =\frac{w^{2l+2}\theta-sJ_{l+1}}{2l+2}.
+\]
+Using $1-bs=bw\theta$, the integral in Section 3 divided by $b$ is affine in $\theta$. The script \texttt{upper.py} encloses $\pi$ by Machin's identity $16\arctan(1/5)-4\arctan(1/239)$ and $\theta$ by $\pi/2-\arctan(1/3)$, using adjacent alternating partial sums. The resulting dual value lies in $(1.2648535,1.2648536)$.
+
+\subt{Cross-checks}
+\texttt{independent.py} uses ordinary-power hypergeometric expansions and incomplete beta integrals at 140 decimal digits. This avoids the signed Bernstein representation of Section 9. It checks the three primitive brackets and the trial flux, then integrates the forward pressure and crossing kernels at two scale ratios. It separately checks the unclipped dual identity at five energies and the final integral by direct quadrature. The large working precision addresses cancellation in the ordinary-power basis. These numerical comparisons are diagnostics. The bounds in this note use the rational computations and analytic arguments.
+
+\subt{What is left open}
+The dual integrates only two nonnegative moment constraints in a rescaled limit. A feasible limiting energy measure need not lift to a globally nonnegative population satisfying both pressures at every radius. Conversely, our lower family exchanges weight between three special angular dependences. There is no argument that these exhaust the admissible distributions. The sharp value concerns a single model with a subsequential tail. A solver could improve the dual and match it with a construction, or use a different characterization yielding the same number from both sides.
+
+The observable is a crossing flux per area. A local speed density, a survey of stars selected by line-of-sight velocity, or a detector response with a different speed kernel would be different observables. We impose stationarity, not dynamical stability under self-gravitating perturbations.
+
+\page{11 \quad Related work}
+\begin{enumerate}
+\item H.\ Dejonghe, \href{https://doi.org/10.1093/mnras/224.1.13}{A completely analytical family of anisotropic Plummer models}, MNRAS 224 (1987), 13--39. Sections 3--4 give the underlying family, the fixed-dispersion degeneracy and the augmented-density mechanism. We use the pressure identities and the special relation $(1+r^2)\psi^2=1$ explicitly. The benchmark in Section 5 is a mixture of members with Dejonghe parameters $2$ and $-2M$.
+\item M.\ Baes, P.\ Camps and B.\ Vandenbroucke, \href{https://arxiv.org/abs/2105.11948v2}{SpheCow: Flexible dynamical models for galaxies and dark matter haloes}. Section 2.1.3 treats the Osipkov--Merritt distribution variable. Our $Q$ is its unit-anisotropy-radius form.
+\item N.\ W.\ Evans, J.\ An, A.\ Bowden and A.\ A.\ Williams, \href{https://arxiv.org/abs/1503.03689v1}{The Doubloon Models}. See the asymptotic analysis of velocity tails near escape and its dependence on tracer profiles and anisotropy. The power-law asymptotics in selected distribution families motivate asking which bounds survive without a regular-tail assumption.
+\item A.\ Das, S.\ Majumdar, M.\ Sen and A.\ Srivastav, \href{https://arxiv.org/abs/2609.35737v1}{GAIA meets LZ: a high velocity tail-tale sign for dark matter}. This is observational motivation for sensitivity to the fast population. Our idealized Plummer crossing coefficient is not the event rate of that study.
+\end{enumerate}
+The paper by Dejonghe is particularly close in its constraints. We have not found the sharp subsequential crossing-flux question in these works. The logarithmic bound, dual estimate and scale-dependent trial in this note are submitted for independent review.
+
+\subt{Credits}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, calculations, code, verification and presentation. The supporting archive includes the checks, sources of the figure and note, a selected development record and reuse terms.
+\end{document}
